@@ -294,8 +294,8 @@
         }
 
         .stage-label { font-weight: 700; font-size: 1.4em; background-color: #F4F1E8; color: var(--primary); }
-        .stage-data-high { background-color: #fff; color: var(--highlight-pos); font-weight: 700; font-size: 1.8em; font-family: "Noto Serif JP", serif;}
-        .stage-data-kung { background-color: #fff; color: var(--highlight-neg); font-weight: 700; font-size: 1.8em; font-family: "Noto Serif JP", serif;}
+        .stage-data-high { background-color: transparent; color: var(--highlight-pos); font-weight: 700; font-size: 1.8em; font-family: "Noto Serif JP", serif;}
+        .stage-data-kung { background-color: transparent; color: var(--highlight-neg); font-weight: 700; font-size: 1.8em; font-family: "Noto Serif JP", serif;}
         .age-range { font-size: 0.9em; opacity: 0.8; margin-top: 5px; font-weight: normal; background: rgba(0,0,0,0.1); padding: 3px 10px; border-radius: 4px; letter-spacing: 0.5px;}
 
         .copyright { margin-top: 60px; font-size: 1.0em; color: var(--secondary); text-align: center; padding-bottom: 10px; border-top: 1px solid var(--border-color); padding-top: 30px; }
@@ -345,6 +345,13 @@
         body.force-desktop .mobile-view { display: none !important; }
         body.force-desktop .desktop-view { display: block !important; }
         body.force-desktop h1 { font-size: 2.4em !important; }
+
+        /* 下載圖卡時：文字放大 1.5 倍 */
+        body.force-desktop .container { font-size: 150% !important; }
+        body.force-desktop .grid-cell { font-size: 54px !important; height: 125px !important; }
+        body.force-desktop .grid-cell .count { font-size: 24px !important; }
+        body.force-desktop .grid-container { width: 450px !important; max-width: 450px !important; }
+        body.force-desktop .right-panel > div { max-width: 450px !important; }
 
         #output { display: none; }
         .mobile-view { display: none; }
