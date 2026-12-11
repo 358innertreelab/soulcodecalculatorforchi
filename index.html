@@ -117,6 +117,10 @@
             transition: border-color 0.3s;
         }
         input:focus { border-color: var(--wabi-indigo); }
+        input.input-error { border-color: var(--wabi-moss); }
+        .code-link { font-size: 0.85em; font-weight: 500; color: var(--secondary); }
+        .code-link a { color: var(--wabi-moss); text-decoration: underline; text-underline-offset: 3px; }
+        .verify-error { display: none; flex-basis: 100%; width: 100%; text-align: center; color: var(--wabi-moss); font-weight: 600; font-size: 0.95em; margin-top: -10px; }
 
         button { 
             background-color: var(--wabi-moss); 
@@ -367,6 +371,10 @@
             <label><i class="fas fa-calendar-alt" style="margin-right: 8px; opacity: 0.7;"></i>西元出生日期</label>
             <input type="date" id="birthdate">
         </div>
+        <div class="input-item">
+            <label><i class="fas fa-key" style="margin-right: 8px; opacity: 0.7;"></i>驗證碼<span class="code-link">（若無驗證碼請至<a href="https://358innertreelab.github.io/soulcodecalculator/" target="_blank" rel="noopener">此連結</a>）</span></label>
+            <input type="password" id="verifyCode" inputmode="numeric" autocomplete="off" placeholder="請輸入驗證碼">
+        </div>
         <button onclick="analyze()">開始探索</button>
     </div>
 
@@ -450,6 +458,10 @@
 <script>
     document.getElementById('curYear').innerText = new Date().getFullYear();
 
+    const VERIFY_CODE = '777';
+    const CODE_HELP_URL = 'https://358innertreelab.github.io/soulcodecalculator/';
+    document.getElementById('verifyCode').addEventListener('keydown', e => { if (e.key === 'Enter') analyze(); });
+
     function reduceNumber(num) {
         while (num > 9) {
             num = num.toString().split('').reduce((a, b) => parseInt(a) + parseInt(b), 0);
@@ -503,6 +515,14 @@
         const today = new Date(); 
     
         if (!dateInput) { alert("請輸入出生日期"); return; }
+
+        // --- 驗證碼檢查 ---
+        const codeInput = document.getElementById('verifyCode');
+        if (codeInput.value.trim() !== VERIFY_CODE) {
+            window.location.href = CODE_HELP_URL; // 驗證碼錯誤：直接導向取得驗證碼頁面
+            return;
+        }
+        codeInput.classList.remove('input-error');
 
         document.getElementById('output').style.display = "block";
 
