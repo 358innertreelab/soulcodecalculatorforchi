@@ -361,43 +361,77 @@
             .mobile-view { display: block; }
             .desktop-view { display: none; }
         }
+
+        /* 出生日期下拉選單 */
+        .date-selects { display: flex; gap: 6px; }
+        .date-selects select { padding: 12px 6px; border: 1px solid var(--border-color); border-radius: 4px; font-size: 16px; color: var(--primary); background: var(--card-bg); font-family: inherit; outline: none; cursor: pointer; }
+        .date-selects select:focus { border-color: var(--wabi-indigo); }
+        #dobYear { width: 92px; } #dobMonth, #dobDay { width: 72px; }
+        @media (max-width: 768px) { .date-selects { width: 95%; } #dobYear { flex: 1.4; width: auto; } #dobMonth, #dobDay { flex: 1; width: auto; } }
+
+        /* --- 語言切換 --- */
+        .container { position: relative; }
+        .lang-switch { position: absolute; top: 20px; right: 20px; display: flex; border: 1px solid var(--border-color); border-radius: 20px; overflow: hidden; z-index: 5; }
+        .lang-switch button { background: transparent !important; color: var(--secondary); height: auto; width: auto !important; max-width: none; padding: 4px 14px; font-size: 13px; letter-spacing: 1px; border-radius: 0; transform: none !important; }
+        .lang-switch button.active { background: var(--wabi-moss) !important; color: #fff; }
+        body.lang-en .stat-label { letter-spacing: 0; }
+        body.lang-en .stage-grid { grid-template-columns: 150px repeat(4, 1fr); }
+        body.lang-en.force-desktop .stage-grid { grid-template-columns: 150px repeat(4, 1fr) !important; }
+        @media (max-width: 768px) { .container { padding-top: 55px; } .lang-switch { top: 14px; right: 14px; } .lang-switch button { padding: 3px 10px; font-size: 12px; } }
+        @media (max-width: 768px) { .input-group > button, .btn-capture { height: auto; min-height: 50px; padding: 12px 20px; line-height: 1.4; } }
+        body.lang-en.force-desktop .top-section { gap: 30px !important; }
+        body.lang-en.force-desktop .left-panel { flex: 1.4 !important; }
+        body.lang-en.force-desktop .dashboard { gap: 20px !important; }
+        body.lang-en.force-desktop .stat-card { padding: 25px 8px !important; }
+        body.lang-en.force-desktop .grid-container { width: 430px !important; max-width: 430px !important; }
+        body.lang-en.force-desktop .right-panel > div { max-width: 430px !important; }
+        body.lang-en.force-desktop .grid-cell { height: 120px !important; }
     </style>
 </head>
 <body>
 
 <div class="container" id="capture-area">
-    <h1 id="mainTitle">🌹 生命密碼・靈魂藍圖</h1>
-    <div class="subtitle" id="mainSubtitle">探索內在的本質與流動</div>
+    <div class="lang-switch" id="langSwitch">
+        <button type="button" data-lang="zh" onclick="setLang('zh')">中文</button>
+        <button type="button" data-lang="en" onclick="setLang('en')">EN</button>
+    </div>
+    <h1 id="mainTitle">🌹 <span data-i18n="title">生命密碼・靈魂藍圖</span></h1>
+    <div class="subtitle" id="mainSubtitle" data-i18n="subtitle">探索內在的本質與流動</div>
     
     <div class="input-group" id="inputSection">
         <div class="input-item">
-            <label><i class="fas fa-user" style="margin-right: 8px; opacity: 0.7;"></i>您的稱呼</label>
+            <label><i class="fas fa-user" style="margin-right: 8px; opacity: 0.7;"></i><span data-i18n="name">您的稱呼</span></label>
             <input type="text" id="username">
         </div>
         <div class="input-item">
-            <label><i class="fas fa-calendar-alt" style="margin-right: 8px; opacity: 0.7;"></i>西元出生日期</label>
-            <input type="date" id="birthdate">
+            <label><i class="fas fa-calendar-alt" style="margin-right: 8px; opacity: 0.7;"></i><span data-i18n="dob">西元出生日期</span></label>
+            <div class="date-selects">
+                <select id="dobYear" onchange="syncDob()"></select>
+                <select id="dobMonth" onchange="syncDob()"></select>
+                <select id="dobDay" onchange="syncDob()"></select>
+            </div>
+            <input type="hidden" id="birthdate">
         </div>
         <div class="input-item">
-            <label><i class="fas fa-key" style="margin-right: 8px; opacity: 0.7;"></i>驗證碼<span class="code-link">（若無驗證碼請至<a href="https://358innertreelab.github.io/soulcodecalculator/" target="_blank" rel="noopener">此連結</a>）</span></label>
-            <input type="password" id="verifyCode" inputmode="numeric" autocomplete="off" placeholder="請輸入驗證碼">
+            <label><i class="fas fa-key" style="margin-right: 8px; opacity: 0.7;"></i><span data-i18n-html="codeLabel">驗證碼<span class="code-link">（若無驗證碼請至<a href="https://358innertreelab.github.io/soulcodecalculator/" target="_blank" rel="noopener">此連結</a>）</span></span></label>
+            <input type="password" id="verifyCode" inputmode="numeric" autocomplete="off" placeholder="請輸入驗證碼" data-i18n-ph="codePh">
         </div>
-        <button onclick="analyze()">開始探索</button>
+        <button onclick="analyze()" data-i18n="begin">開始探索</button>
     </div>
 
     <div id="output">
         
         <div class="profile-summary" id="profileSummaryBar">
             <div class="profile-item">
-                <span class="profile-label">姓名</span>
+                <span class="profile-label" data-i18n="pName">姓名</span>
                 <span class="profile-value highlight-name" id="displayName"></span>
             </div>
             <div class="profile-item">
-                <span class="profile-label">生日</span>
+                <span class="profile-label" data-i18n="pBirthday">生日</span>
                 <span class="profile-value" id="displayBirthday"></span>
             </div>
             <div class="profile-item">
-                <span class="profile-label">年齡</span>
+                <span class="profile-label" data-i18n="pAge">年齡</span>
                 <span class="profile-value highlight-age" id="displayAge"></span>
             </div>
         </div>
@@ -406,31 +440,31 @@
 
         <div class="top-section">
             <div class="left-panel">
-                <h2 class="matrix-title">I. 核心本質</h2>
+                <h2 class="matrix-title" data-i18n="h2a">I. 核心本質</h2>
 
                 <div class="dashboard">
                     <div class="stat-card main">
                         <span class="stat-num" id="lifePathDisplay">?</span>
-                        <span class="stat-label">本命密碼</span>
+                        <span class="stat-label" data-i18n="lifePath">本命密碼</span>
                     </div>
                     <div class="stat-card talent">
                         <span class="stat-num" id="talentDisplay">?</span>
-                        <span class="stat-label">意識特質</span>
+                        <span class="stat-label" data-i18n="talent">意識特質</span>
                     </div>
                     <div class="stat-card inner">
                         <span class="stat-num" id="innerCodeDisplay">?</span>
-                        <span class="stat-label">內在密碼</span>
+                        <span class="stat-label" data-i18n="inner">內在密碼</span>
                     </div>
                     <div class="stat-card flow">
                         <span class="stat-num" id="personalYearNum">?</span>
-                        <span class="stat-label">能量小流年</span>
+                        <span class="stat-label" data-i18n="py">能量小流年</span>
                     </div>
                 </div>
             </div>
 
             <div class="right-panel">
                 <div style="width: 100%; max-width: 360px;"> 
-                    <h2>II. 本格能量與特質</h2>
+                    <h2 data-i18n="h2b">II. 本格能量與特質</h2>
                     <div class="grid-wrapper">
                         <div class="grid-container">
                             <div class="grid-cell" id="cell-1">1<span class="count"></span></div>
@@ -448,11 +482,11 @@
             </div>
         </div>
 
-        <h2>III. 脈絡區間能量帶</h2>
+        <h2 data-i18n="h2c">III. 脈絡區間能量帶</h2>
         <div id="stageOutput"></div>
 
         <button onclick="captureScreenshot()" class="btn-capture" id="captureBtn">
-            <i class="fas fa-camera"></i> 下載分析圖卡
+            <i class="fas fa-camera"></i> <span data-i18n="download">下載分析圖卡</span>
         </button>
 
     </div>
@@ -515,17 +549,17 @@
         return seq;
     }
 
-    function analyze() {
+    function analyze(silent) {
         const dateInput = document.getElementById('birthdate').value;
         const username = document.getElementById('username').value.trim();
         const targetYear = new Date().getFullYear(); 
         const today = new Date(); 
     
-        if (!dateInput) { alert("請輸入出生日期"); return; }
+        if (!dateInput) { alert(t("needDob")); return; }
 
         // --- 驗證碼檢查 ---
         const codeInput = document.getElementById('verifyCode');
-        if (codeInput.value.trim() !== VERIFY_CODE) {
+        if (!silent && codeInput.value.trim() !== VERIFY_CODE) {
             window.location.href = CODE_HELP_URL; // 驗證碼錯誤：直接導向取得驗證碼頁面
             return;
         }
@@ -541,9 +575,9 @@
 
         // 顯示年齡
         const ageObj = calculateFullAge(dateInput);
-        document.getElementById('displayName').innerText = username ? username : "探索者";
+        document.getElementById('displayName').innerText = username ? username : t("defaultName");
         document.getElementById('displayBirthday').innerText = `${yearStr}/${monthStr}/${dayStr}`;
-        document.getElementById('displayAge').innerText = `${ageObj.years} 歲 ${ageObj.months} 個月`;
+        document.getElementById('displayAge').innerText = t("ageFmt")(ageObj.years, ageObj.months);
 
         // 計算特質與密碼序列
         let totalSum = 0;
@@ -611,10 +645,10 @@
         let age2_end = age1_end + 9;
         let age3_end = age2_end + 9;
 
-        let age_range_1 = `0 ~ ${age1_end} 歲`;
-        let age_range_2 = `${age1_end + 1} ~ ${age2_end} 歲`;
-        let age_range_3 = `${age2_end + 1} ~ ${age3_end} 歲`;
-        let age_range_4 = `${age3_end + 1} 歲以後`;
+        let age_range_1 = t("rangeFirst")(age1_end);
+        let age_range_2 = t("range")(age1_end + 1, age2_end);
+        let age_range_3 = t("range")(age2_end + 1, age3_end);
+        let age_range_4 = t("rangeAfter")(age3_end + 1);
 
         let h1 = reduceNumber(a + b);
         let h2 = reduceNumber(c + b);
@@ -664,14 +698,14 @@
 
         function getCurrentBadge(stageIdx) {
             if (stageIdx === currentStageIdx) {
-                return '<span class="status-badge">現階段</span>';
+                return '<span class="status-badge">' + t("current") + '</span>';
             }
             return "";
         }
 
         function getTransIcon(stageIdx) {
              if (isTransitioning && stageIdx === currentStageIdx + 1) {
-                 return '<span class="trans-badge"><i class="fas fa-angle-double-right"></i>邁入階段</span>';
+                 return '<span class="trans-badge"><i class="fas fa-angle-double-right"></i>' + t("upcoming") + '</span>';
              }
              return "";
         }
@@ -685,28 +719,28 @@
                 
                 <div class="stage-cell stage-header-row ${getStageClass(1)}">
                     ${getCurrentBadge(1)} ${getTransIcon(1)}
-                    第一階段 養成期 <br><span class="age-range">${age_range_1}</span>
+                    ${t("stageHead1")} <br><span class="age-range">${age_range_1}</span>
                 </div>
                 <div class="stage-cell stage-header-row ${getStageClass(2)}">
                     ${getCurrentBadge(2)} ${getTransIcon(2)}
-                    第二階段 探索期 <br><span class="age-range">${age_range_2}</span>
+                    ${t("stageHead2")} <br><span class="age-range">${age_range_2}</span>
                 </div>
                 <div class="stage-cell stage-header-row ${getStageClass(3)}">
                     ${getCurrentBadge(3)} ${getTransIcon(3)}
-                    第三階段 轉折期 <br><span class="age-range">${age_range_3}</span>
+                    ${t("stageHead3")} <br><span class="age-range">${age_range_3}</span>
                 </div>
                 <div class="stage-cell stage-header-row ${getStageClass(4)}">
                     ${getCurrentBadge(4)} ${getTransIcon(4)}
-                    第四階段 整合期 <br><span class="age-range">${age_range_4}</span>
+                    ${t("stageHead4")} <br><span class="age-range">${age_range_4}</span>
                 </div>
 
-                <div class="stage-cell stage-label">高能</div>
+                <div class="stage-cell stage-label">${t("high")}</div>
                 <div class="stage-cell stage-data-high">${h1}</div>
                 <div class="stage-cell stage-data-high">${h2}</div>
                 <div class="stage-cell stage-data-high">${h3}</div>
                 <div class="stage-cell stage-data-high">${h4}</div>
 
-                <div class="stage-cell stage-label">功課</div>
+                <div class="stage-cell stage-label">${t("kung")}</div>
                 <div class="stage-cell stage-data-kung">${k1}</div>
                 <div class="stage-cell stage-data-kung">${k2}</div>
                 <div class="stage-cell stage-data-kung">${k3}</div>
@@ -720,56 +754,56 @@
             <div class="mobile-card">
                 <div class="mobile-card-title ${getStageClass(1)}">
                     ${getCurrentBadge(1)} ${getTransIcon(1)}
-                    第一階段 養成期 (${age_range_1})
+                    ${t("stage1")} (${age_range_1})
                 </div>
                 <div class="mobile-row">
-                    <span class="mobile-label">高能</span>
+                    <span class="mobile-label">${t("high")}</span>
                     <span class="stage-data-high">${h1}</span>
                 </div>
                 <div class="mobile-row" style="background:#F9F8F6;">
-                    <span class="mobile-label">功課</span>
+                    <span class="mobile-label">${t("kung")}</span>
                     <span class="stage-data-kung">${k1}</span>
                 </div>
             </div>
             <div class="mobile-card">
                 <div class="mobile-card-title ${getStageClass(2)}">
                     ${getCurrentBadge(2)} ${getTransIcon(2)}
-                    第二階段 探索期 (${age_range_2})
+                    ${t("stage2")} (${age_range_2})
                 </div>
                 <div class="mobile-row">
-                    <span class="mobile-label">高能</span>
+                    <span class="mobile-label">${t("high")}</span>
                     <span class="stage-data-high">${h2}</span>
                 </div>
                 <div class="mobile-row" style="background:#F9F8F6;">
-                    <span class="mobile-label">功課</span>
+                    <span class="mobile-label">${t("kung")}</span>
                     <span class="stage-data-kung">${k2}</span>
                 </div>
             </div>
             <div class="mobile-card">
                 <div class="mobile-card-title ${getStageClass(3)}">
                     ${getCurrentBadge(3)} ${getTransIcon(3)}
-                    第三階段 轉折期 (${age_range_3})
+                    ${t("stage3")} (${age_range_3})
                 </div>
                 <div class="mobile-row">
-                    <span class="mobile-label">高能</span>
+                    <span class="mobile-label">${t("high")}</span>
                     <span class="stage-data-high">${h3}</span>
                 </div>
                 <div class="mobile-row" style="background:#F9F8F6;">
-                    <span class="mobile-label">功課</span>
+                    <span class="mobile-label">${t("kung")}</span>
                     <span class="stage-data-kung">${k3}</span>
                 </div>
             </div>
             <div class="mobile-card">
                 <div class="mobile-card-title ${getStageClass(4)}">
                     ${getCurrentBadge(4)} ${getTransIcon(4)}
-                    第四階段 整合期 (${age_range_4})
+                    ${t("stage4")} (${age_range_4})
                 </div>
                 <div class="mobile-row">
-                    <span class="mobile-label">高能</span>
+                    <span class="mobile-label">${t("high")}</span>
                     <span class="stage-data-high">${h4}</span>
                 </div>
                 <div class="mobile-row" style="background:#F9F8F6;">
-                    <span class="mobile-label">功課</span>
+                    <span class="mobile-label">${t("kung")}</span>
                     <span class="stage-data-kung">${k4}</span>
                 </div>
             </div>
@@ -781,12 +815,12 @@
             <div class="mobile-view">${mobileHtml}</div>
         `;
 
-        document.getElementById('output').scrollIntoView({ behavior: 'smooth' });
+        if (!silent) document.getElementById('output').scrollIntoView({ behavior: 'smooth' });
     }
 
     function captureScreenshot() {
         const userName = document.getElementById('username').value.trim();
-        const finalName = userName ? userName : "探索者";
+        const finalName = userName ? userName : t("defaultName");
         
         const bdayText = document.getElementById('displayBirthday').innerText;
         const ageText = document.getElementById('displayAge').innerText;
@@ -798,9 +832,10 @@
         const userNameTitle = document.getElementById('userNameTitle');
         const summaryBar = document.getElementById('profileSummaryBar'); 
         const btn = document.getElementById('captureBtn');
+        const langSwitch = document.getElementById('langSwitch');
 
         const originalBtnText = btn.innerHTML;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 處理中...';
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + t('processing');
         btn.disabled = true;
 
         document.body.classList.add('force-desktop');
@@ -810,9 +845,10 @@
         mainTitle.style.display = 'none';
         mainSubtitle.style.display = 'none';
         summaryBar.style.display = 'none';
+        langSwitch.style.display = 'none';
 
         userNameTitle.innerHTML = `
-            <div style="font-size: 2.0em; color: #9F7D5C; font-weight: 700;">🌹 ${finalName} 的生命劇本</div>
+            <div style="font-size: 2.0em; color: #9F7D5C; font-weight: 700;">🌹 ${t("cardTitle")(finalName)}</div>
             <div style="font-size: 1.5em; margin-top: 15px; color: #78726B; font-weight: normal; letter-spacing: 1px; font-family: 'Noto Serif JP', serif;">
                 ${bdayText} &nbsp;|&nbsp; ${ageText}
             </div>
@@ -837,6 +873,7 @@
                 mainTitle.style.display = 'block';
                 mainSubtitle.style.display = 'block';
                 summaryBar.style.display = 'flex';
+                langSwitch.style.display = 'flex';
                 userNameTitle.style.display = 'none';
                 
                 btn.innerHTML = originalBtnText;
@@ -844,23 +881,118 @@
 
                 const image = canvas.toDataURL("image/png");
                 const link = document.createElement('a');
-                link.download = `${finalName}的生命劇本.png`;
+                link.download = t("fileName")(finalName);
                 link.href = image;
                 link.click();
             }).catch(err => {
-                alert("截圖發生錯誤：" + err);
+                alert(t("captureErr") + err);
                 document.body.classList.remove('force-desktop');
                 inputSection.style.display = 'flex';
                 btn.style.display = 'flex';
                 mainTitle.style.display = 'block';
                 mainSubtitle.style.display = 'block';
                 summaryBar.style.display = 'flex';
+                langSwitch.style.display = 'flex';
                 userNameTitle.style.display = 'none';
                 btn.innerHTML = originalBtnText;
                 btn.disabled = false;
             });
         }, 800); 
     }
+
+    // --- 中英文切換 ---
+    const I18N = {
+        zh: {
+            pageTitle: '生命密碼計算器', title: '生命密碼・靈魂藍圖', subtitle: '探索內在的本質與流動',
+            name: '您的稱呼', dob: '西元出生日期', begin: '開始探索',
+            codeLabel: '驗證碼<span class="code-link">（若無驗證碼請至<a href="https://358innertreelab.github.io/soulcodecalculator/" target="_blank" rel="noopener">此連結</a>）</span>',
+            codePh: '請輸入驗證碼', theme: '版面色調',
+            t_moss: '苔綠', t_blue: '藍', t_yellow: '黃', t_orange: '橘', t_purple: '紫', t_brown: '咖啡',
+            pName: '姓名', pBirthday: '生日', pAge: '年齡',
+            h2a: 'I. 核心本質', h2b: 'II. 本格能量與特質', h2c: 'III. 脈絡區間能量帶',
+            lifePath: '本命密碼', talent: '意識特質', inner: '內在密碼', py: '能量小流年',
+            download: '下載分析圖卡', processing: '處理中...',
+            modalTip: '請長按圖片儲存', modalSub: '(若無法儲存，請以預設瀏覽器開啟後儲存)',
+            needDob: '請輸入出生日期', defaultName: '探索者', captureErr: '截圖發生錯誤：',
+            ageFmt: (y, m) => `${y} 歲 ${m} 個月`,
+            rangeFirst: (a) => `0 ~ ${a} 歲`, range: (a, b) => `${a} ~ ${b} 歲`, rangeAfter: (a) => `${a} 歲以後`,
+            current: '現階段', upcoming: '邁入階段',
+            stageHead1: '第一階段 養成期', stageHead2: '第二階段 探索期', stageHead3: '第三階段 轉折期', stageHead4: '第四階段 整合期',
+            stage1: '第一階段 養成期', stage2: '第二階段 探索期', stage3: '第三階段 轉折期', stage4: '第四階段 整合期',
+            high: '高能', kung: '功課', selY: '年', selM: '月', selD: '日',
+            cardTitle: (n) => `${n} 的生命劇本`, fileName: (n) => `${n}的生命劇本.png`
+        },
+        en: {
+            pageTitle: 'Life Code Calculator', title: "Life Code · The Soul's Blueprint", subtitle: "A gentle map of who you are, and who you're becoming.",
+            name: 'Your Name', dob: 'Date of Birth', begin: 'Begin the Journey',
+            codeLabel: "Access Code <span class=\"code-link\">(Don't have one? <a href=\"https://358innertreelab.github.io/soulcodecalculator/\" target=\"_blank\" rel=\"noopener\">Find it here</a>)</span>",
+            codePh: 'Enter access code', theme: 'Theme',
+            t_moss: 'Moss', t_blue: 'Blue', t_yellow: 'Yellow', t_orange: 'Orange', t_purple: 'Purple', t_brown: 'Brown',
+            pName: 'Name', pBirthday: 'Birthday', pAge: 'Age',
+            h2a: 'I. The Core of You', h2b: 'II. The Nine Gardens', h2c: 'III. The Seasons of Your Life',
+            lifePath: 'Soul Code', talent: 'Conscious Traits', inner: 'Inner Code', py: 'Personal Year',
+            download: 'Download and Keep Your Story', processing: 'Processing...',
+            modalTip: 'Long-press the image to save', modalSub: '(If saving fails, open this page in your default browser)',
+            needDob: 'Please enter your date of birth', defaultName: 'Explorer', captureErr: 'Screenshot error: ',
+            ageFmt: (y, m) => `${y} yrs ${m} mos`,
+            rangeFirst: (a) => `Age 0–${a}`, range: (a, b) => `Age ${a}–${b}`, rangeAfter: (a) => `Age ${a}+`,
+            current: 'You Are Here', upcoming: 'Approaching',
+            stageHead1: 'Stage 1<br>Formation', stageHead2: 'Stage 2<br>Exploration', stageHead3: 'Stage 3<br>Transition', stageHead4: 'Stage 4<br>Integration',
+            stage1: 'Stage 1 · Formation', stage2: 'Stage 2 · Exploration', stage3: 'Stage 3 · Transition', stage4: 'Stage 4 · Integration',
+            high: 'Gift', kung: 'Lesson', selY: 'Year', selM: 'Month', selD: 'Day',
+            cardTitle: (n) => `The Story Written in ${n}'s Numbers`, fileName: (n) => `${n}_Life_Script.png`
+        }
+    };
+
+    // --- 出生日期下拉選單 ---
+    function fillSelect(sel, from, to, placeholder, keep) {
+        const old = keep !== undefined ? keep : sel.value;
+        let html = `<option value="">${placeholder}</option>`;
+        if (from <= to) { for (let i = from; i <= to; i++) html += `<option value="${i}">${i}</option>`; }
+        else { for (let i = from; i >= to; i--) html += `<option value="${i}">${i}</option>`; }
+        sel.innerHTML = html;
+        if (old && sel.querySelector(`option[value="${old}"]`)) sel.value = old;
+    }
+    function buildDateSelects() {
+        const y = document.getElementById('dobYear'), m = document.getElementById('dobMonth');
+        fillSelect(y, new Date().getFullYear(), 1900, t('selY'));
+        fillSelect(m, 1, 12, t('selM'));
+        updateDays();
+    }
+    function updateDays() {
+        const y = parseInt(document.getElementById('dobYear').value) || 2000;
+        const m = parseInt(document.getElementById('dobMonth').value) || 1;
+        const dSel = document.getElementById('dobDay');
+        const keep = dSel.value;
+        const max = new Date(y, m, 0).getDate();
+        fillSelect(dSel, 1, max, t('selD'), keep);
+    }
+    function syncDob() {
+        updateDays();
+        const y = document.getElementById('dobYear').value, m = document.getElementById('dobMonth').value, d = document.getElementById('dobDay').value;
+        document.getElementById('birthdate').value = (y && m && d) ? `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}` : '';
+    }
+    let currentLang = 'zh';
+    function t(key) { return I18N[currentLang][key]; }
+    function setLang(lang) {
+        currentLang = I18N[lang] ? lang : 'zh';
+        document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-TW';
+        document.title = t('pageTitle');
+        document.body.classList.toggle('lang-en', currentLang === 'en');
+        document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+        document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+        document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+        document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); el.setAttribute('aria-label', t(el.dataset.i18nTitle)); });
+        buildDateSelects();
+        document.querySelectorAll('#langSwitch button').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+        try { localStorage.setItem('lifeCodeLang', currentLang); } catch (e) {}
+        if (document.getElementById('output').style.display === 'block') analyze(true);
+    }
+    (function () {
+        let saved = 'zh';
+        try { saved = localStorage.getItem('lifeCodeLang') || 'zh'; } catch (e) {}
+        setLang(saved);
+    })();
 </script>
 
 <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
